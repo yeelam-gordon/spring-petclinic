@@ -98,6 +98,20 @@ docker compose up postgres
 
 At development time we recommend you use the test applications set up as `main()` methods in `PetClinicIntegrationTests` (using the default H2 database and also adding Spring Boot Devtools), `MySqlTestApplication` and `PostgresIntegrationTests`. These are set up so that you can run the apps in your IDE to get fast feedback and also run the same classes as integration tests against the respective database. The MySql integration tests use Testcontainers to start the database in a Docker container, and the Postgres tests use Docker Compose to do the same thing.
 
+## Limiting JaCoCo instrumentation for local tests
+
+By default, JaCoCo continues to instrument all classes. To instrument only
+Petclinic classes for one Maven invocation on Windows:
+
+```powershell
+.\mvnw.cmd "-Djacoco.instrumentation.includes=org.springframework.samples.petclinic.*" test jacoco:report
+```
+
+This leaves the test selection and coverage report configuration unchanged,
+but intentionally omits third-party execution data. Use it only when that
+data is not needed. Omit the property on the next invocation to restore the
+default scope. Unix shells can use `./mvnw` with the same arguments.
+
 ## Compiling the CSS
 
 There is a `petclinic.css` in `src/main/resources/static/resources/css`. It was generated from the `petclinic.scss` source, combined with the [Bootstrap](https://getbootstrap.com/) library. If you make changes to the `scss`, or upgrade Bootstrap, you will need to re-compile the CSS resources using the Maven profile "css", i.e. `./mvnw package -P css`. There is no build profile for Gradle to compile the CSS.
