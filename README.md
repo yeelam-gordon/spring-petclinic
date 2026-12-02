@@ -40,6 +40,39 @@ You can then access the Petclinic at <http://localhost:8080/>.
 You can, of course, run Petclinic in your favorite IDE.
 See below for more details.
 
+### Optional PowerShell 7 bootstrap on Windows
+
+**Platform benefit: Windows only; macOS launcher unchanged.**
+
+On Windows, the wrapper still uses Windows PowerShell by default. To prefer an
+already installed PowerShell 7 (`pwsh.exe` on `PATH`) for wrapper bootstrap only:
+
+```powershell
+$env:MVNW_PREFER_PWSH = 'true'
+.\mvnw.cmd --version
+.\mvnw.cmd spring-boot:run
+Remove-Item Env:MVNW_PREFER_PWSH
+```
+
+In Command Prompt, use `set "MVNW_PREFER_PWSH=true"` and later
+`set "MVNW_PREFER_PWSH="`. Only the value `true` (case-insensitive) opts in.
+If `pwsh.exe` is absent, the wrapper falls back to Windows PowerShell; a failure
+after selecting an installed shell is reported, not silently retried.
+No global shell, Java version, execution policy or build checks are changed.
+Maven remains pinned to **3.9.16**; Unix wrappers are unchanged.
+
+The Windows script adopts the locally qualified Apache Maven Wrapper
+[`f62f442` template](https://github.com/apache/maven-wrapper/tree/f62f442)
+with an opt-in selector and null-safe cache-directory target handling, retaining
+the HTTPS license URL. Its `3.3.5-SNAPSHOT` header describes the source template,
+not a published wrapper upgrade; `wrapperVersion=3.3.4` remains the original
+generation metadata. Regenerating the wrapper can overwrite these local changes.
+
+This changes only the wrapper's bootstrap interpreter, not Maven's build or
+test work. Performance depends on the machine and workload; PowerShell 7 is
+not guaranteed to be faster. A reproducible build-performance gain has not
+been established for this checkout, which keeps Maven 3.9.16.
+
 ## Building a Container
 
 There is no `Dockerfile` in this project. You can build a container image (if you have a docker daemon) using the Spring Boot build plugin:
