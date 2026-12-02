@@ -40,7 +40,7 @@ You can then access the Petclinic at <http://localhost:8080/>.
 You can, of course, run Petclinic in your favorite IDE.
 See below for more details.
 
-### Optional faster Windows Maven bootstrap
+### Optional PowerShell 7 bootstrap on Windows
 
 **Platform benefit: Windows only; macOS launcher unchanged.**
 
@@ -68,11 +68,10 @@ the HTTPS license URL. Its `3.3.5-SNAPSHOT` header describes the source template
 not a published wrapper upgrade; `wrapperVersion=3.3.4` remains the original
 generation metadata. Regenerating the wrapper can overwrite these local changes.
 
-The motivation is lower cached-command bootstrap overhead, not a guaranteed
-build speedup: a controlled Windows ARM64/Maven 3.9.11/JDK 25 package screen on
-an older Petclinic revision measured **33.555 → 10.560 seconds** with the same
-qualified wrapper in both arms. This checkout keeps Maven 3.9.16 and has not
-been benchmarked with this opt-in.
+This changes only the wrapper's bootstrap interpreter, not Maven's build or
+test work. Performance depends on the machine and workload; PowerShell 7 is
+not guaranteed to be faster. A reproducible build-performance gain has not
+been established for this checkout, which keeps Maven 3.9.16.
 
 ## Building a Container
 
